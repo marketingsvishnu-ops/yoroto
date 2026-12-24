@@ -1,0 +1,476 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ELITE FITNESS CLUB</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #080d18;
+    color: white;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 7%;
+    background: #050914;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: 900;
+    color: #00c8ff;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 10px;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: #00c8ff;
+}
+
+.hero {
+    min-height: 90vh;
+    display: flex;
+    align-items: center;
+    padding: 8%;
+    background:
+    linear-gradient(90deg, #050914 5%, transparent),
+    url("https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1600")
+    center/cover;
+}
+
+.hero-content {
+    max-width: 650px;
+    animation: slide 1.2s ease;
+}
+
+@keyframes slide {
+    from {opacity:0; transform:translateY(40px);}
+    to {opacity:1; transform:translateY(0);}
+}
+
+.hero h1 {
+    font-size: clamp(45px, 8vw, 85px);
+    font-weight: 900;
+}
+
+.hero h1 span {
+    color: #00c8ff;
+}
+
+.hero p {
+    margin: 25px 0;
+    font-size: 18px;
+    line-height: 1.7;
+    color: #ddd;
+}
+
+.btn {
+    display: inline-block;
+    padding: 15px 30px;
+    background: #00c8ff;
+    color: #00101b;
+    font-weight: bold;
+    text-decoration: none;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.btn:hover {
+    background: white;
+}
+
+section {
+    padding: 80px 7%;
+    text-align: center;
+}
+
+.heading {
+    font-size: 38px;
+    margin-bottom: 40px;
+}
+
+.heading span {
+    color: #00c8ff;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+}
+
+.card {
+    background: #111c2d;
+    padding: 32px 25px;
+    border-radius: 12px;
+    border: 1px solid #1b344e;
+    transition: .3s;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    border-color: #00c8ff;
+}
+
+.card h3 {
+    color: #00c8ff;
+    margin-bottom: 17px;
+    font-size: 22px;
+}
+
+.card p {
+    color: #ccc;
+    line-height: 1.8;
+}
+
+.dark {
+    background: #050914;
+}
+
+.price {
+    font-size: 36px;
+    font-weight: bold;
+    margin: 20px 0;
+}
+
+.price small {
+    font-size: 14px;
+    color: #aaa;
+}
+
+.gallery img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 10px;
+    transition: .3s;
+}
+
+.gallery img:hover {
+    transform: scale(1.03);
+}
+
+.bmi-box {
+    max-width: 450px;
+    margin: auto;
+    background: #111c2d;
+    padding: 30px;
+    border-radius: 12px;
+}
+
+input, select {
+    width: 100%;
+    padding: 15px;
+    margin: 10px 0;
+    background: #080d18;
+    border: 1px solid #345;
+    color: white;
+    border-radius: 5px;
+}
+
+.result {
+    color: #00c8ff;
+    margin-top: 20px;
+    line-height: 1.8;
+    font-weight: bold;
+}
+
+footer {
+    background: #030610;
+    padding: 35px;
+    text-align: center;
+    color: #aaa;
+}
+
+footer h2 {
+    color: #00c8ff;
+    margin-bottom: 12px;
+}
+
+@media(max-width:700px) {
+    header {
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    nav {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    nav a {
+        margin: 6px;
+        font-size: 12px;
+    }
+
+    .hero {
+        min-height: 75vh;
+    }
+
+    .heading {
+        font-size: 29px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+<header>
+    <div class="logo">ELITE FITNESS</div>
+
+    <nav>
+        <a href="#home">HOME</a>
+        <a href="#about">ABOUT</a>
+        <a href="#services">SERVICES</a>
+        <a href="#gallery">GALLERY</a>
+        <a href="#plans">PLANS</a>
+        <a href="#bmi">BMI</a>
+        <a href="#contact">CONTACT</a>
+    </nav>
+</header>
+
+<!-- HERO -->
+<div class="hero" id="home">
+    <div class="hero-content">
+        <h1>UNLEASH<br><span>YOUR POWER</span></h1>
+        <p>
+            Push your limits. Build your strength.
+            Transform your body with Elite Fitness Club.
+        </p>
+        <a href="#plans" class="btn">JOIN NOW</a>
+    </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+    <h2 class="heading">WELCOME TO <span>ELITE</span></h2>
+
+    <div class="cards">
+        <div class="card">
+            <h3>Modern Equipment</h3>
+            <p>Train with quality fitness equipment and modern gym facilities.</p>
+        </div>
+
+        <div class="card">
+            <h3>Professional Trainers</h3>
+            <p>Get support from experienced personal fitness trainers.</p>
+        </div>
+
+        <div class="card">
+            <h3>Fitness Community</h3>
+            <p>Stay motivated with a community that inspires you.</p>
+        </div>
+    </div>
+</section>
+
+<!-- SERVICES -->
+<section class="dark" id="services">
+    <h2 class="heading">OUR <span>SERVICES</span></h2>
+
+    <div class="cards">
+        <div class="card">
+            <h3>BODY BUILDING</h3>
+            <p>Develop muscle and build physical strength.</p>
+        </div>
+
+        <div class="card">
+            <h3>CARDIO TRAINING</h3>
+            <p>Improve endurance and cardiovascular fitness.</p>
+        </div>
+
+        <div class="card">
+            <h3>PERSONAL TRAINING</h3>
+            <p>Get individual attention and guided workouts.</p>
+        </div>
+
+        <div class="card">
+            <h3>GROUP FITNESS</h3>
+            <p>Enjoy motivating group exercise sessions.</p>
+        </div>
+    </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+    <h2 class="heading">FITNESS <span>GALLERY</span></h2>
+
+    <div class="cards gallery">
+        <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=600" alt="Gym equipment">
+        <img src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=600" alt="Gym training">
+        <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=600" alt="Fitness workout">
+    </div>
+</section>
+
+<!-- MEMBERSHIP -->
+<section class="dark" id="plans">
+    <h2 class="heading">MEMBERSHIP <span>PLANS</span></h2>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>STARTER</h3>
+            <div class="price">AED 99</div>
+            <p>Basic Gym Access</p>
+            <p>Locker Facility</p>
+            <p>Standard Equipment</p>
+            <br>
+            <a href="#contact" class="btn">SELECT PLAN</a>
+        </div>
+
+        <div class="card">
+            <h3>ADVANCED</h3>
+            <div class="price">AED 199</div>
+            <p>Full Gym Access</p>
+            <p>Group Classes</p>
+            <p>Fitness Assessment</p>
+            <br>
+            <a href="#contact" class="btn">SELECT PLAN</a>
+        </div>
+
+        <div class="card">
+            <h3>ULTIMATE</h3>
+            <div class="price">AED 299</div>
+            <p>All Advanced Benefits</p>
+            <p>Personal Training</p>
+            <p>Priority Support</p>
+            <br>
+            <a href="#contact" class="btn">SELECT PLAN</a>
+        </div>
+
+    </div>
+</section>
+
+<!-- BMI CALCULATOR -->
+<section id="bmi">
+    <h2 class="heading">BMI <span>CALCULATOR</span></h2>
+
+    <div class="bmi-box">
+        <h3>Calculate Your BMI</h3>
+
+        <input type="number" id="weight" placeholder="Weight (KG)" min="1">
+
+        <input type="number" id="height" placeholder="Height (CM)" min="1">
+
+        <button class="btn" onclick="calculateBMI()">
+            CALCULATE BMI
+        </button>
+
+        <div class="result" id="bmiResult"></div>
+    </div>
+</section>
+
+<!-- CONTACT FORM -->
+<section class="dark" id="contact">
+    <h2 class="heading">BECOME A <span>MEMBER</span></h2>
+
+    <form id="joinForm" onsubmit="register(event)" style="max-width:450px;margin:auto">
+
+        <input type="text" id="name" placeholder="Full Name" required>
+
+        <input type="email" id="email" placeholder="Email Address" required>
+
+        <input type="tel" id="phone" placeholder="Phone Number" required>
+
+        <select id="membership" required>
+            <option value="">Select Membership</option>
+            <option>Starter - AED 99</option>
+            <option>Advanced - AED 199</option>
+            <option>Ultimate - AED 299</option>
+        </select>
+
+        <button type="submit" class="btn">
+            REGISTER NOW
+        </button>
+    </form>
+
+    <p class="result" id="message"></p>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <h2>ELITE FITNESS CLUB</h2>
+    <p>Train Smart. Stay Strong. Live Better.</p>
+    <p>Email: info@elitefitness.com</p>
+    <p>Phone: +971 50 000 0000</p>
+    <p>Dubai, UAE</p>
+    <br>
+    <p>© 2026 Elite Fitness. All Rights Reserved.</p>
+</footer>
+
+<!-- JAVASCRIPT -->
+<script>
+
+function calculateBMI() {
+
+    let weight = Number(document.getElementById("weight").value);
+    let height = Number(document.getElementById("height").value);
+
+    if(weight <= 0 || height <= 0) {
+        document.getElementById("bmiResult").innerText =
+        "Please enter valid weight and height.";
+        return;
+    }
+
+    let bmi = weight / ((height / 100) ** 2);
+
+    let category = "";
+
+    if(bmi < 18.5) {
+        category = "Underweight";
+    } else if(bmi < 25) {
+        category = "Normal Weight";
+    } else if(bmi < 30) {
+        category = "Overweight";
+    } else {
+        category = "Obesity";
+    }
+
+    document.getElementById("bmiResult").innerHTML =
+    "Your BMI: " + bmi.toFixed(1) +
+    "<br>Category: " + category;
+}
+
+function register(event) {
+
+    event.preventDefault();
+
+    let name = document.getElementById("name").value;
+    let plan = document.getElementById("membership").value;
+
+    document.getElementById("message").innerText =
+    "Welcome " + name +
+    "! Your " + plan +
+    " registration request has been received.";
+
+    document.getElementById("joinForm").reset();
+}
+
+</script>
+
+</body>
+</html>
